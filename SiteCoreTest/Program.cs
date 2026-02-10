@@ -6,10 +6,11 @@ namespace SiteCoreTest
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("start");
-            bool test = PalindromDecode("a3b4$9(7a3@5c3@@");
+            bool test = PalindromDecode("@@#@2a5b4$9(7a8@3@@");    //return false
+            bool test2 = PalindromDecode("@2a3b4$9(7a3@3@@");    //return true
 
             Console.WriteLine(test.ToString());
+            Console.WriteLine(test2.ToString());
         }
 
         public static bool PalindromDecode(string input)
@@ -25,7 +26,7 @@ namespace SiteCoreTest
                 {
                     firstIndex++;
                 }
-                while (firstIndex > lastIndex && !IsLetter(target[lastIndex]))
+                while (lastIndex > firstIndex && !IsLetter(target[lastIndex]))
                 {
                     lastIndex--;
                 }
